@@ -1,0 +1,27 @@
+<div class="language-selector-container">
+  <div class="language-label">
+    @if (spokenToSigned$ | async) {
+      <span>English</span>
+    } @else {
+      <span>ASL</span>
+    }
+  </div>
+  
+  <ion-button
+    (click)="swapLanguages()"
+    id="swap-languages"
+    fill="clear"
+    color="dark"
+    matTooltip="Swap"
+    [attr.aria-label]="'translate.swapLanguages' | transloco">
+    <ion-icon name="swap-horizontal" />
+  </ion-button>
+  
+  <div class="language-label">
+    @if (spokenToSigned$ | async) {
+      <span>ASL</span>
+    } @else {
+      <span>English</span>
+    }
+  </div>
+</div>
