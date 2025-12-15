@@ -3,7 +3,7 @@ import {BaseSettingsComponent} from '../../../../modules/settings/settings.compo
 import {PoseViewerSetting} from '../../../../modules/settings/settings.state';
 import {takeUntil, tap} from 'rxjs/operators';
 import {IonFab, IonFabButton, IonFabList, IonIcon} from '@ionic/angular/standalone';
-import {accessibility, gitCommit, logoAppleAr} from 'ionicons/icons';
+import {gitCommit, logoAppleAr} from 'ionicons/icons';
 import {addIcons} from 'ionicons';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {TranslocoDirective} from '@jsverse/transloco';
@@ -26,7 +26,6 @@ export class ViewerSelectorComponent extends BaseSettingsComponent implements On
   buttons: MatFabMenu[] = [
     {id: 'pose', icon: 'git-commit', color: 'light'},
     {id: 'avatar', icon: 'logo-apple-ar', color: 'success'},
-    {id: 'person', icon: 'accessibility', color: 'primary'},
   ];
 
   fab: MatFabMenu;
@@ -34,7 +33,7 @@ export class ViewerSelectorComponent extends BaseSettingsComponent implements On
 
   constructor() {
     super();
-    addIcons({gitCommit, logoAppleAr, accessibility});
+    addIcons({gitCommit, logoAppleAr});
   }
 
   ngOnInit(): void {

@@ -14,8 +14,6 @@
     @if (poseViewerSetting$ | async; as poseViewerSetting) {
       @if (poseViewerSetting === 'pose') {
         <app-skeleton-pose-viewer [src]="pose" />
-      } @else if (poseViewerSetting === 'person') {
-        <app-human-pose-viewer [src]="pose" />
       } @else if (poseViewerSetting === 'avatar') {
         <app-avatar-pose-viewer [src]="pose" />
       }
@@ -55,5 +53,4 @@
       </ion-button>
     }
   </div>
-  <app-viewer-selector></app-viewer-selector>
 }

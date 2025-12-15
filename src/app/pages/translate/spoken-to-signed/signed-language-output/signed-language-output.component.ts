@@ -12,7 +12,6 @@ import {
 import {BaseComponent} from '../../../../components/base/base.component';
 import {Capacitor} from '@capacitor/core';
 import {getMediaSourceClass} from '../../pose-viewers/playable-video-encoder';
-import {ViewerSelectorComponent} from '../../pose-viewers/viewer-selector/viewer-selector.component';
 import {IonButton, IonIcon, IonSpinner} from '@ionic/angular/standalone';
 import {AvatarPoseViewerComponent} from '../../pose-viewers/avatar-pose-viewer/avatar-pose-viewer.component';
 import {SkeletonPoseViewerComponent} from '../../pose-viewers/skeleton-pose-viewer/skeleton-pose-viewer.component';
@@ -30,7 +29,6 @@ import {downloadOutline, shareOutline, shareSocialOutline} from 'ionicons/icons'
   imports: [
     IonSpinner,
     IonButton,
-    ViewerSelectorComponent,
     AvatarPoseViewerComponent,
     SkeletonPoseViewerComponent,
     HumanPoseViewerComponent,

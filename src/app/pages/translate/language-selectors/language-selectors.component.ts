@@ -72,6 +72,6 @@ export class LanguageSelectorsComponent extends BaseComponent implements OnInit 
   }
 
   swapLanguages(): void {
-    this.store.dispatch(FlipTranslationDirection);
+    this.store.dispatch(new FlipTranslationDirection());
   }
 }

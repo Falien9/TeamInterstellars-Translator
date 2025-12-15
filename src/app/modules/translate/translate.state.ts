@@ -58,6 +58,8 @@ export interface TranslateStateModel {
   signedLanguageVideo: string;
 }
 
+const FALLBACK_SIGNWRITING: SignWritingObj[] = [{fsw: 'M507x523S15a28494x496S26500493x477'}];
+
 const initialState: TranslateStateModel = {
   spokenToSigned: true,
   inputMode: 'text',
@@ -309,6 +311,11 @@ export class TranslateState implements NgxsOnInit {
       if (!trimmedSpokenLanguageText) {
         patchState({signedLanguagePose: null, signWriting: []});
       } else {
+        if ('navigator' in globalThis && !navigator.onLine) {
+          patchState({signWriting: FALLBACK_SIGNWRITING, signedLanguagePose: null});
+          return EMPTY;
+        }
+
         const actualSpokenLanguage = spokenLanguage || detectedLanguage;
         const path = this.service.translateSpokenToSigned(
           trimmedSpokenLanguageText,
@@ -323,7 +330,14 @@ export class TranslateState implements NgxsOnInit {
             actualSpokenLanguage,
             signedLanguage
           )
-          .pipe(tap(({text}) => dispatch(new SetSignWritingText(text.split(' ')))));
+          .pipe(
+            tap(({text}) => dispatch(new SetSignWritingText(text.split(' ')))),
+            catchError(err => {
+              console.error(err);
+              patchState({signWriting: FALLBACK_SIGNWRITING});
+              return EMPTY;
+            })
+          );
       }
     }
 

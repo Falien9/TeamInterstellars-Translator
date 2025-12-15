@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import {Store} from '@ngxs/store';
 import {takeUntil, tap} from 'rxjs/operators';
 import {BaseComponent} from '../../../components/base/base.component';
-import {IonButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar} from '@ionic/angular/standalone';
+import {IonContent, IonHeader, IonTitle, IonToolbar} from '@ionic/angular/standalone';
 import {TranslateInputButtonComponent} from '../input/button/button.component';
 import {LanguageSelectorsComponent} from '../language-selectors/language-selectors.component';
 import {TranslocoPipe} from '@jsverse/transloco';
@@ -12,7 +12,6 @@ import {SignedToSpokenComponent} from '../signed-to-spoken/signed-to-spoken.comp
 import {DropPoseFileComponent} from '../drop-pose-file/drop-pose-file.component';
 import {addIcons} from 'ionicons';
 import {cloudUpload, language, videocam} from 'ionicons/icons';
-import {RouterLink} from '@angular/router';
 import {LogoComponent} from '../../../components/logo/logo.component';
 
 @Component({
@@ -22,7 +21,6 @@ import {LogoComponent} from '../../../components/logo/logo.component';
   imports: [
     IonHeader,
     IonToolbar,
-    IonButtons,
     IonContent,
     IonTitle,
     TranslateInputButtonComponent,
@@ -31,19 +29,12 @@ import {LogoComponent} from '../../../components/logo/logo.component';
     SpokenToSignedComponent,
     SignedToSpokenComponent,
     DropPoseFileComponent,
-    IonButton,
-    RouterLink,
     LogoComponent,
   ],
 })
 export class TranslateDesktopComponent extends BaseComponent implements OnInit {
   private store = inject(Store);
   spokenToSigned$ = this.store.select<boolean>(state => state.translate.spokenToSigned);
-
-  pages = [
-    {key: 'home', route: '/'},
-    {key: 'contribute', route: '/about/contribute'},
-  ];
 
   spokenToSigned: boolean;
 
